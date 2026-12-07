@@ -1,0 +1,51 @@
+name: Build filter lists
+
+# Checks domains.txt and rebuilds lists/ from it. On a pull request it only checks,
+# so a broken line is caught before merging. On main it commits the rebuilt lists.
+
+on:
+  push:
+    branches: [main]
+    paths: [domains.txt, scripts/build-lists.py, .github/workflows/build-lists.yml]
+  pull_request:
+    paths: [domains.txt, scripts/build-lists.py, .github/workflows/build-lists.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check domains.txt and build the lists
+        run: python3 scripts/build-lists.py
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check domains.txt and build the lists
+        run: python3 scripts/build-lists.py
+      - name: Commit the lists if they changed
+        run: |
+          git add lists/
+          if git diff --cached --quiet; then
+            echo "lists/ unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild lists/ from domains.txt"
+          git push

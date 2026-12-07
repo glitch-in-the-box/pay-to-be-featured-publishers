@@ -1,0 +1,37 @@
+# Pay-to-be-featured publishers: SpamAssassin
+# For: SpamAssassin local.cf or a file it includes
+# Source: https://github.com/glitch-in-the-box/pay-to-be-featured-publishers (generated from domains.txt, do not edit)
+# Domains: 16. Each entry covers its subdomains.
+
+blacklist_from *@apacciooutlook.com
+blacklist_from *@*.apacciooutlook.com
+blacklist_from *@asiabusinessoutlook.com
+blacklist_from *@*.asiabusinessoutlook.com
+blacklist_from *@businesstalkmagazine.com
+blacklist_from *@*.businesstalkmagazine.com
+blacklist_from *@ceoinsightsasia.com
+blacklist_from *@*.ceoinsightsasia.com
+blacklist_from *@ceoinsightsindia.com
+blacklist_from *@*.ceoinsightsindia.com
+blacklist_from *@cioadvisorapac.com
+blacklist_from *@*.cioadvisorapac.com
+blacklist_from *@cioapplications.com
+blacklist_from *@*.cioapplications.com
+blacklist_from *@cioreview.com
+blacklist_from *@*.cioreview.com
+blacklist_from *@cioreviewindia.com
+blacklist_from *@*.cioreviewindia.com
+blacklist_from *@cioviews.com
+blacklist_from *@*.cioviews.com
+blacklist_from *@industryera.com
+blacklist_from *@*.industryera.com
+blacklist_from *@martechoutlook.com
+blacklist_from *@*.martechoutlook.com
+blacklist_from *@mytechmag.com
+blacklist_from *@*.mytechmag.com
+blacklist_from *@primeinsights.in
+blacklist_from *@*.primeinsights.in
+blacklist_from *@thebusinessfame.com
+blacklist_from *@*.thebusinessfame.com
+blacklist_from *@thesiliconreview.com
+blacklist_from *@*.thesiliconreview.com

@@ -75,7 +75,44 @@ it publishes.
 These brands rename themselves and launch new titles often. The script above matters more
 than any single domain.
 
+## Use it with your filters
+
+The `lists/` folder holds the same domains in each tool's format, rebuilt automatically
+from `domains.txt`. Point your tool at the raw URL and it stays up to date. Every entry
+covers its subdomains.
+
+Base URL: `https://raw.githubusercontent.com/glitch-in-the-box/pay-to-be-featured-publishers/main/lists/`
+
+| Tool | File | How |
+|---|---|---|
+| Pi-hole | `hosts.txt` | Lists (Adlists), add the URL, then update gravity |
+| AdGuard Home | `adblock.txt` | Filters, DNS blocklists, add blocklist, custom list |
+| uBlock Origin | `adblock.txt` | Filter lists, Import, paste the URL |
+| rspamd | `rspamd-map.txt` | Multimap rule, see below |
+| SpamAssassin | `spamassassin.cf` | Download into the config folder (for example `/etc/spamassassin/`) on a schedule |
+| Sieve (Stalwart, Dovecot, Fastmail) | `filter.sieve` | Add as a script, or paste into an existing one. Files into `Archive` |
+| Gmail | `gmail-filters.xml` | Settings, Filters and Blocked Addresses, Import filters |
+| Anything else | `domains.txt` | One domain per line, `#` comments |
+
+DNS blockers do not stop the email: they stop its tracking image and links from loading on
+your network. Use a mail filter as well to keep the email out of the inbox.
+
+rspamd example (`local.d/multimap.conf`):
+
+```
+PAY_TO_BE_FEATURED {
+  type = "from";
+  filter = "email:domain:tld";
+  map = "https://raw.githubusercontent.com/glitch-in-the-box/pay-to-be-featured-publishers/main/lists/rspamd-map.txt";
+  score = 10.0;
+  description = "Pay-to-be-featured award or magazine offer";
+}
+```
+
 ## Contributing
+
+Edit only `domains.txt`; `lists/` is rebuilt from it when the change reaches `main`. To
+check your change locally, run `python3 scripts/build-lists.py`.
 
 Open an issue or a pull request with the publication, its domain and either a public
 source or a description of the email you received. Leave out anything that identifies
