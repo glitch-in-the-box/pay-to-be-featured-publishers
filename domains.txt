@@ -1,0 +1,21 @@
+# Pay-to-be-featured publishers: "you have been selected / shortlisted" awards and
+# magazine features that are sold, not earned. One domain per line; match the sender's
+# domain and its subdomains (for example mails.ceoinsightsasia.com).
+# Evidence for each entry: README.md. Every domain here resolved and served the
+# publication's own site when it was added.
+asiabusinessoutlook.com
+businesstalkmagazine.com
+ceoinsightsasia.com
+ceoinsightsindia.com
+cioadvisorapac.com
+cioapplications.com
+cioreview.com
+cioreviewindia.com
+cioviews.com
+apacciooutlook.com
+industryera.com
+martechoutlook.com
+mytechmag.com
+primeinsights.in
+thebusinessfame.com
+thesiliconreview.com
